@@ -56,7 +56,7 @@ export function Chess() {
     : `after ${Math.ceil(index / 2)}${index % 2 ? '.' : '...'} ${line[index - 1]}`
 
   return (
-    <Section id="chess" title="Search before you move">
+    <Section id="chess" title="Chess" subtitle="Search before you move" glyph="q">
       <div className="chess-grid">
         <div>
           <div
@@ -69,12 +69,12 @@ export function Chess() {
             <ChessBoard fen={position.fen} lastMove={position.last} label={`Chess position, ${moveLabel}`} />
           </div>
           <div className="chess-bar" role="group" aria-label="Replay controls">
-            <button className="tool-btn" onClick={togglePlay} aria-label={isPlaying ? 'Pause replay' : 'Play replay'}>
+            <button className="icon-btn" onClick={togglePlay} aria-label={isPlaying ? 'Pause replay' : 'Play replay'}>
               {isPlaying ? <Pause size={16} /> : <Play size={16} />}
             </button>
-            <button className="tool-btn" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous move"><SkipBack size={16} /></button>
-            <button className="tool-btn" onClick={() => go(index + 1)} disabled={index === last} aria-label="Next move"><SkipForward size={16} /></button>
-            <button className="tool-btn" onClick={() => go(0)} disabled={index === 0} aria-label="Restart replay"><RotateCcw size={16} /></button>
+            <button className="icon-btn" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous move"><SkipBack size={16} /></button>
+            <button className="icon-btn" onClick={() => go(index + 1)} disabled={index === last} aria-label="Next move"><SkipForward size={16} /></button>
+            <button className="icon-btn" onClick={() => go(0)} disabled={index === 0} aria-label="Restart replay"><RotateCcw size={16} /></button>
             <span className="chess-count eyebrow" aria-live="polite">{index} / {last}</span>
           </div>
         </div>
@@ -106,7 +106,7 @@ export function Chess() {
             ))}
           </ol>
           {chessProfile !== 'TODO_CHESS_URL' && (
-            <a className="inline-link chess-link" href={chessProfile} target="_blank" rel="noreferrer">
+            <a className="btn btn-quiet chess-link" href={chessProfile} target="_blank" rel="noreferrer">
               Chess profile <ArrowUpRight size={15} />
             </a>
           )}
@@ -115,9 +115,9 @@ export function Chess() {
 
       <div className="principles">
         {principles.map(([title, detail], i) => (
-          <article className="principle" key={title}>
-            <span className="num">0{i + 1}</span>
-            <h3>{title}</h3>
+          <article className="info-card" key={title}>
+            <span className="num mono">0{i + 1}</span>
+            <h3 className="glow-text">{title}</h3>
             <p>{detail}</p>
           </article>
         ))}

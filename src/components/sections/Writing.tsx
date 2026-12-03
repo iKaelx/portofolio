@@ -5,23 +5,23 @@ import { writing } from '@/data/writing'
 
 export function Writing() {
   return (
-    <Section id="writing" title="Writing & teaching">
+    <Section id="writing" title="Writing" subtitle="Making hard ideas simple" glyph="p">
       {writing.length ? (
-        <div className="log-list">
+        <ul className="post-grid">
           {writing.map((item) => (
-            <a className="log-row" href={item.url} target="_blank" rel="noreferrer" key={item.title}>
-              <span className="log-meta log-platform">
+            <li className="post-card" key={item.title}>
+              <span className="post-meta mono">
                 <BrandIcon brand={item.platform === 'LinkedIn' ? 'linkedin' : 'instagram'} width={14} height={14} />
                 {item.platform} · {item.date}
               </span>
-              <div>
-                <h3 className="log-title">{item.title}</h3>
-                <p className="log-text">{item.excerpt}</p>
-              </div>
-              <ArrowUpRight className="log-arrow" size={20} aria-hidden="true" />
-            </a>
+              <h3 className="post-title">
+                <a className="project-link" href={item.url} target="_blank" rel="noreferrer">{item.title}</a>
+              </h3>
+              <p>{item.excerpt}</p>
+              <ArrowUpRight className="post-arrow" size={20} aria-hidden="true" />
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
         <p className="fallback">New notes are in progress.</p>
       )}

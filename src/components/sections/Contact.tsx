@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowUpRight, Copy, Send } from 'lucide-react'
+import { Copy, Mail, MapPin, Send } from 'lucide-react'
 import { BrandIcon } from '@/components/ui/BrandIcon'
+import { NeonPiece } from '@/components/ui/pieces'
 import { Section } from '@/components/ui/Section'
 import { hasEmail, profile } from '@/data/profile'
 import { showToast } from '@/lib/toast'
@@ -50,45 +51,43 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" title="Got an idea, a project, or a chess game? Let's talk.">
+    <Section id="contact" title="Contact Me" subtitle="Got an idea, a project, or a chess game? Let's talk." glyph="k">
       <div className="contact-grid">
-        <div>
+        <div className="contact-side">
+          <div className="contact-art" aria-hidden="true">
+            <div className="halo" />
+            <NeonPiece type="p" className="contact-piece" />
+          </div>
           <p className="availability"><i />Open to internships, collaborations and AI projects</p>
-
-          {hasEmail && (
-            <div className="email-line">
-              <a className="email-text" href={`mailto:${profile.email}`}>{profile.email}</a>
-              <button className="tool-btn is-outlined" onClick={copyEmail} aria-label="Copy email address">
-                <Copy size={16} />
-              </button>
-            </div>
-          )}
-
-          <div className="contact-socials">
-            <a className="inline-link" href={profile.github} target="_blank" rel="noreferrer">
-              <BrandIcon brand="github" width={16} height={16} />GitHub<ArrowUpRight size={14} />
-            </a>
-            <a className="inline-link" href={profile.linkedin} target="_blank" rel="noreferrer">
-              <BrandIcon brand="linkedin" width={16} height={16} />LinkedIn<ArrowUpRight size={14} />
-            </a>
-            <a className="inline-link" href={profile.instagramUrl} target="_blank" rel="noreferrer">
-              <BrandIcon brand="instagram" width={16} height={16} />Instagram<ArrowUpRight size={14} />
-            </a>
+          <ul className="contact-list">
+            {hasEmail && (
+              <li>
+                <Mail size={16} />
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                <button className="icon-btn" onClick={copyEmail} aria-label="Copy email address"><Copy size={15} /></button>
+              </li>
+            )}
+            <li><MapPin size={16} /><span>{profile.location}</span></li>
+          </ul>
+          <div className="social-row">
+            <a className="icon-btn" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><BrandIcon brand="github" width={18} height={18} /></a>
+            <a className="icon-btn" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><BrandIcon brand="linkedin" width={18} height={18} /></a>
+            <a className="icon-btn" href={profile.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram"><BrandIcon brand="instagram" width={18} height={18} /></a>
           </div>
         </div>
 
         <form className="form" onSubmit={submit} noValidate>
           <label className="field">
             Name
-            <input className="input" name="name" autoComplete="name" required />
+            <input className="input" name="name" autoComplete="name" placeholder="Your name" required />
           </label>
           <label className="field">
             Email
-            <input className="input" name="email" type="email" autoComplete="email" required />
+            <input className="input" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
           </label>
           <label className="field wide">
             Message
-            <textarea className="input" name="message" rows={5} required />
+            <textarea className="input" name="message" rows={5} placeholder="Tell me about your idea…" required />
           </label>
           <div className="hp" aria-hidden="true">
             <label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label>

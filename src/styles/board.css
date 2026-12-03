@@ -1,6 +1,7 @@
 /* Chess board (SVG) */
 
 .board-svg { display: block; width: 100%; height: auto; }
+.chess-grid > div:first-child { min-width: 0; }
 
 .sq-l { fill: var(--sq-light); }
 .sq-d { fill: var(--sq-dark); }
