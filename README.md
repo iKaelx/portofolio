@@ -22,13 +22,16 @@ npm run preview
 
 The visual language lives in `src/styles/`:
 
-- `tokens.css`: colours (light and dark), fonts, spacing. Change the accent in one place (`--accent`).
-- `base.css`: typography, buttons, links, motion primitives.
-- `layout.css`: header, mobile menu, footer, dialogs, command palette.
-- `sections.css`: every page section.
+- `tokens.css`: the navy and amber palette, fonts and spacing. Change the accent in one place (`--accent`).
+- `base.css`: typography, buttons, motion primitives and the faint board-grid background.
+- `layout.css`: floating nav, mobile menu, footer, command palette.
+- `sections.css`: section frame, hero and technology strip.
+- `about.css`, `misc.css`: About, Projects, Skills, Chess, Journey, Writing and Contact.
 - `board.css`: the SVG chess board.
 
-Type is Newsreader (serif, display and body accents), Geist (UI text) and Geist Mono (labels), all self-hosted through Fontsource. The theme follows the system setting and can be toggled; the choice is saved.
+Type is Geist (text and headings) and Geist Mono (labels and code), self-hosted through Fontsource. The chess pieces are original SVG drawings in `src/components/ui/shapes.tsx`; the glowing art reuses them through `NeonPiece`.
+
+The Projects section is built live from your public GitHub repositories (forks and the profile README repo are hidden), so new repositories appear without a code change.
 
 ## Edit content
 
