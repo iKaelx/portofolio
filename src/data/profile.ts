@@ -11,7 +11,10 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/aissa-dahmani-the-genius/',
   instagramUrl: 'https://instagram.com/techwithaissa',
   email: 'TODO_EMAIL',
-  cvUrl: 'TODO_CV_URL',
+  cvUrl: '/cv.pdf',
   location: 'Algeria',
   githubFallback: { repos: 12, followers: 48, stars: 31 },
 }
+
+/** False while `email` still holds its TODO_ placeholder, so the UI can leave it out instead of showing it. */
+export const hasEmail = !profile.email.startsWith('TODO_')
