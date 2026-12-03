@@ -208,6 +208,7 @@ a.log-row:hover::before { opacity: 1; }
 .repos-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .repos-head h3 { font-family: var(--font-serif); font-size: 1.625rem; letter-spacing: -0.02em; }
 .repo-list { border-top: 1px solid var(--rule-strong); }
+.repo-row > div { min-width: 0; }
 .repo-row {
   display: grid;
   grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) 4.5rem 5.5rem;
@@ -217,7 +218,7 @@ a.log-row:hover::before { opacity: 1; }
   border-bottom: 1px solid var(--rule);
   font-size: 0.9375rem;
 }
-.repo-name { font-weight: 500; transition: color 0.2s; }
+.repo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; transition: color 0.2s; }
 .repo-row:hover .repo-name { color: var(--accent); }
 .repo-desc {
   margin-top: 2px;
@@ -247,16 +248,11 @@ a.log-row:hover::before { opacity: 1; }
 .stack-items {
   display: flex;
   flex-wrap: wrap;
+  gap: 0 1.35em;
   font-family: var(--font-serif);
   font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
-  line-height: 1.5;
+  line-height: 1.55;
   letter-spacing: -0.012em;
-}
-.stack-items li:not(:last-child)::after {
-  content: '/';
-  margin-inline: 0.55em;
-  color: var(--ink-3);
-  opacity: 0.5;
 }
 
 /* ---------- Chess ---------- */
@@ -295,13 +291,13 @@ a.log-row:hover::before { opacity: 1; }
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr) 1.5rem;
+  grid-template-columns: 10rem minmax(0, 1fr) 1.5rem;
   gap: 24px;
   align-items: start;
   padding-block: 28px;
   border-bottom: 1px solid var(--rule);
 }
-.log-meta { padding-top: 8px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-3); }
+.log-meta { padding-top: 8px; white-space: nowrap; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-3); }
 .log-title {
   font-family: var(--font-serif);
   font-size: clamp(1.4rem, 1.15rem + 0.7vw, 1.75rem);
@@ -339,7 +335,7 @@ a.log-row:hover .log-arrow { color: var(--accent); transform: translate(3px, -3p
   letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
-.contact-socials { display: grid; gap: 12px; margin-top: 32px; font-size: 0.9375rem; }
+.contact-socials { display: grid; justify-items: start; gap: 14px; margin-top: 32px; font-size: 0.9375rem; }
 
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .field { display: grid; gap: 8px; font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); }

@@ -239,7 +239,7 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 860px) {
+@media (max-width: 1040px) {
   .nav-list,
   .header-tools .tool-cv,
   .header-tools .tool-kbd { display: none; }

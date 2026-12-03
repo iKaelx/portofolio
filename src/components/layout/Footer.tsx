@@ -1,10 +1,12 @@
 import { profile } from '@/data/profile'
 
+const year = new Date().getFullYear()
+
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>© {year} {profile.name}</span>
         <p className="footer-tagline">{profile.tagline}</p>
         <div className="footer-links">
           <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>

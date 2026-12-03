@@ -18,6 +18,18 @@ npm run format
 npm run preview
 ```
 
+## Design system
+
+The visual language lives in `src/styles/`:
+
+- `tokens.css`: colours (light and dark), fonts, spacing. Change the accent in one place (`--accent`).
+- `base.css`: typography, buttons, links, motion primitives.
+- `layout.css`: header, mobile menu, footer, dialogs, command palette.
+- `sections.css`: every page section.
+- `board.css`: the SVG chess board.
+
+Type is Newsreader (serif, display and body accents), Geist (UI text) and Geist Mono (labels), all self-hosted through Fontsource. The theme follows the system setting and can be toggled; the choice is saved.
+
 ## Edit content
 
 Update typed content in `src/data/profile.ts`, `skills.ts`, `projects.ts`, `writing.ts`, `chess.ts`, and `timeline.ts`.

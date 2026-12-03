@@ -5,5 +5,6 @@ export const navLinks = [
   { id: 'stack', label: 'Stack', index: '03' },
   { id: 'chess', label: 'Chess', index: '04' },
   { id: 'writing', label: 'Writing', index: '05' },
+  { id: 'timeline', label: 'Timeline', index: '06' },
   { id: 'contact', label: 'Contact', index: '07' },
 ]

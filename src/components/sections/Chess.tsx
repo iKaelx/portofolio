@@ -22,7 +22,7 @@ const positions = (() => {
 const pairs = Array.from({ length: Math.ceil(line.length / 2) }, (_, i) => [line[i * 2], line[i * 2 + 1]] as const)
 
 const principles = [
-  ['Search before you move', 'Look a few steps ahead, prune the losing branches.'],
+  ['Look ahead', 'Consider a few moves deep and prune the losing branches early.'],
   ['Evaluate honestly', 'A position, or a model, is only as good as the metric you judge it by.'],
   ['Blunders are data', 'Every loss gets analysed, nothing is repeated twice.'],
 ]
