@@ -1,4 +1,4 @@
-import { SHAPES, type PieceType } from './pieces'
+import { SHAPES, type PieceType } from './shapes'
 
 type Color = 'w' | 'b'
 type Move = { from: string; to: string }

@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowUpRight, ExternalLink, Star } from 'lucide-react'
 import { BrandIcon } from '@/components/ui/BrandIcon'
-import { Modal } from '@/components/ui/Modal'
+import { RepoCover } from '@/components/ui/RepoCover'
 import { Section } from '@/components/ui/Section'
-import { projects, type Project } from '@/data/projects'
 import { profile } from '@/data/profile'
 
 type Repo = {
@@ -12,130 +10,103 @@ type Repo = {
   description: string | null
   language: string | null
   stargazers_count: number
-  updated_at: string
+  pushed_at: string
   html_url: string
+  homepage: string | null
+  fork: boolean
+  topics?: string[]
 }
 
-const categories = ['All', ...new Set(projects.map((project) => project.category))]
+const INITIAL = 6
 const formatDate = (value: string) => new Date(value).toLocaleDateString('en', { month: 'short', year: 'numeric' })
+/** "my-cool_repo" -> "my cool repo" for display. The raw name stays in the cover label. */
+const title = (name: string) => name.replace(/[-_]+/g, ' ').trim()
 
 export function Projects() {
-  const [filter, setFilter] = useState('All')
-  const [selected, setSelected] = useState<Project | null>(null)
   const [repos, setRepos] = useState<Repo[]>([])
   const [loading, setLoading] = useState(true)
+  const [language, setLanguage] = useState('All')
+  const [showAll, setShowAll] = useState(false)
 
   useEffect(() => {
-    fetch('https://api.github.com/users/iKaelx/repos?sort=updated&per_page=6')
+    fetch('https://api.github.com/users/iKaelx/repos?per_page=100&sort=pushed')
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('GitHub unavailable'))))
-      .then((data: Repo[]) => setRepos(data))
+      .then((data: Repo[]) =>
+        // Hide forks and the profile README repository: neither is a project.
+        setRepos(data.filter((repo) => !repo.fork && repo.name.toLowerCase() !== 'ikaelx')),
+      )
       .catch(() => setRepos([]))
       .finally(() => setLoading(false))
   }, [])
 
-  const visible = projects.filter((project) => filter === 'All' || project.category === filter)
-  const internalDemo = selected?.demoUrl.startsWith('#')
+  const languages = useMemo(() => {
+    const counts = new Map<string, number>()
+    repos.forEach((repo) => repo.language && counts.set(repo.language, (counts.get(repo.language) ?? 0) + 1))
+    return ['All', ...[...counts].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name]) => name)]
+  }, [repos])
+
+  const filtered = repos.filter((repo) => language === 'All' || repo.language === language)
+  const visible = showAll ? filtered : filtered.slice(0, INITIAL)
 
   return (
-    <Section id="projects" title="Selected work">
-      <div className="tabs" role="group" aria-label="Filter projects">
-        {categories.map((name) => (
-          <button key={name} className="tab" aria-pressed={filter === name} onClick={() => setFilter(name)}>
-            {name}
-          </button>
-        ))}
-      </div>
-
-      <ol className="work-list">
-        <AnimatePresence initial={false} mode="popLayout">
-          {visible.map((project, index) => (
-            <motion.li
-              key={project.title}
-              className="work-item"
-              layout
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              <span className="work-num">{String(index + 1).padStart(2, '0')}</span>
-              <div>
-                <h3 className="work-title">
-                  <button className="work-open" onClick={() => setSelected(project)} aria-label={`Open case study: ${project.title}`}>
-                    {project.title}
-                  </button>
-                </h3>
-                <p className="work-pitch">{project.pitch}</p>
-              </div>
-              <div className="work-meta">
-                <span className="work-tags">{project.stack.join(' / ')}</span>
-                <span className="work-metrics">{project.metrics.join(' · ')}</span>
-              </div>
-              <ArrowUpRight className="work-arrow" size={20} aria-hidden="true" />
-            </motion.li>
+    <Section id="projects" title="Projects" subtitle="Things I've built, pulled live from my GitHub." glyph="r">
+      {languages.length > 2 && (
+        <div className="tabs" role="group" aria-label="Filter projects by language">
+          {languages.map((name) => (
+            <button key={name} className="tab" aria-pressed={language === name} onClick={() => { setLanguage(name); setShowAll(false) }}>
+              {name}
+            </button>
           ))}
-        </AnimatePresence>
-      </ol>
-
-      <div className="repos">
-        <div className="repos-head">
-          <h3>More on GitHub</h3>
-          <a className="inline-link" href={profile.github} target="_blank" rel="noreferrer">All repositories <ArrowUpRight size={15} /></a>
         </div>
-        {loading ? (
-          <div className="repo-list" aria-hidden="true">
-            {[0, 1, 2].map((value) => <div className="repo-skeleton" key={value} />)}
-          </div>
-        ) : repos.length ? (
-          <div className="repo-list">
-            {repos.map((repo) => (
-              <a key={repo.name} href={repo.html_url} target="_blank" rel="noreferrer" className="repo-row">
-                <div>
-                  <div className="repo-name">{repo.name}</div>
-                  <div className="repo-desc">{repo.description || 'Public repository'}</div>
-                </div>
-                <span className="mono">{repo.language || 'Code'}</span>
-                <span className="mono">★ {repo.stargazers_count}</span>
-                <span className="mono">{formatDate(repo.updated_at)}</span>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <p className="fallback">
-            The GitHub list is unavailable right now. You can browse everything on{' '}
-            <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>.
-          </p>
-        )}
-      </div>
+      )}
 
-      <Modal open={!!selected} title={selected?.title || 'Project case study'} onClose={() => setSelected(null)}>
-        {selected && (
-          <div>
-            <p className="eyebrow">Case study · {selected.category}</p>
-            <h3 className="case-title">{selected.title}</h3>
-            <p className="case-pitch">{selected.pitch}</p>
-            <dl className="case-grid">
-              <div><dt className="eyebrow">Problem</dt><dd>{selected.problem}</dd></div>
-              <div><dt className="eyebrow">Approach</dt><dd>{selected.approach}</dd></div>
-              <div><dt className="eyebrow">Stack</dt><dd>{selected.stack.join(' · ')}</dd></div>
-              <div><dt className="eyebrow">Results</dt><dd>{selected.metrics.join(' · ')}</dd></div>
-              <div><dt className="eyebrow">Next</dt><dd>{selected.next}</dd></div>
-            </dl>
-            <div className="case-actions">
-              <a className="btn btn-primary" href={selected.repoUrl} target="_blank" rel="noreferrer">
-                <BrandIcon brand="github" width={16} height={16} /> Repository
-              </a>
-              <a
-                className="btn btn-quiet"
-                href={selected.demoUrl}
-                {...(internalDemo ? { onClick: () => setSelected(null) } : { target: '_blank', rel: 'noreferrer' })}
-              >
-                {internalDemo ? 'Ask for a demo' : <>Live demo <ExternalLink size={15} /></>}
-              </a>
-            </div>
-          </div>
-        )}
-      </Modal>
+      {loading ? (
+        <div className="project-grid" aria-hidden="true">
+          {[0, 1, 2].map((value) => <div className="project-card skeleton" key={value} />)}
+        </div>
+      ) : visible.length ? (
+        <ul className="project-grid">
+          {visible.map((repo) => (
+            <li className="project-card" key={repo.name}>
+              <RepoCover name={repo.name} language={repo.language} />
+              <div className="project-body">
+                <h3 className="project-title">
+                  <a className="project-link" href={repo.html_url} target="_blank" rel="noreferrer">{title(repo.name)}</a>
+                </h3>
+                <p className="project-desc">{repo.description || 'A public repository on GitHub.'}</p>
+                {!!repo.topics?.length && (
+                  <ul className="project-tags">
+                    {repo.topics.slice(0, 3).map((topic) => <li key={topic}>{topic}</li>)}
+                  </ul>
+                )}
+                <div className="project-foot">
+                  <span className="mono"><Star size={13} /> {repo.stargazers_count}</span>
+                  <span className="mono">{formatDate(repo.pushed_at)}</span>
+                  <span className="project-go"><BrandIcon brand="github" width={15} height={15} /> View <ArrowUpRight size={15} /></span>
+                </div>
+                {repo.homepage && /^https?:\/\//.test(repo.homepage) && (
+                  <a className="project-demo" href={repo.homepage} target="_blank" rel="noreferrer">
+                    Live demo <ExternalLink size={13} />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="fallback">
+          I couldn't load the repository list right now. You can see everything on{' '}
+          <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>.
+        </p>
+      )}
+
+      {!loading && filtered.length > INITIAL && (
+        <div className="more-row">
+          <button className="btn btn-quiet" onClick={() => setShowAll((value) => !value)} aria-expanded={showAll}>
+            {showAll ? 'Show fewer' : `Show all ${filtered.length} projects`}
+          </button>
+        </div>
+      )}
     </Section>
   )
 }
