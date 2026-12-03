@@ -56,7 +56,7 @@ export function Chess() {
     : `after ${Math.ceil(index / 2)}${index % 2 ? '.' : '...'} ${line[index - 1]}`
 
   return (
-    <Section id="chess" index="04" label="How I think" title="Search before you move">
+    <Section id="chess" title="Search before you move">
       <div className="chess-grid">
         <div>
           <div

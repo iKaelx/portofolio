@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { ArrowUpRight, Copy, CornerDownLeft, FileText, Hash, Moon, Search, Sun, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, Copy, CornerDownLeft, FileText, Hash, Search, type LucideIcon } from 'lucide-react'
 import { Modal } from '@/components/ui/Modal'
 import { navLinks } from '@/data/nav'
 import { hasEmail, profile } from '@/data/profile'
-import { projects } from '@/data/projects'
-import { useTheme } from '@/hooks/useTheme'
 import { showToast } from '@/lib/toast'
 
 type Item = { id: string; label: string; hint: string; icon: LucideIcon; run: () => void }
@@ -14,7 +12,6 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
   const [active, setActive] = useState(0)
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLDivElement>(null)
-  const { theme, toggle } = useTheme()
 
   useEffect(() => {
     const timer = window.setTimeout(() => input.current?.focus(), 0)
@@ -29,26 +26,19 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
       icon: Hash,
       run: () => document.getElementById(link.id)?.scrollIntoView({ behavior: 'smooth' }),
     })),
-    ...projects.map((project): Item => ({
-      id: `repo-${project.title}`,
-      label: project.title,
-      hint: 'Project',
+    {
+      id: 'github',
+      label: 'Open GitHub profile',
+      hint: 'Link',
       icon: ArrowUpRight,
-      run: () => window.open(project.repoUrl, '_blank', 'noopener,noreferrer'),
-    })),
+      run: () => window.open(profile.github, '_blank', 'noopener,noreferrer'),
+    },
     {
       id: 'cv',
       label: 'Open CV',
       hint: 'Action',
       icon: FileText,
       run: () => window.open(profile.cvUrl, '_blank', 'noopener,noreferrer'),
-    },
-    {
-      id: 'theme',
-      label: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
-      hint: 'Action',
-      icon: theme === 'dark' ? Sun : Moon,
-      run: toggle,
     },
     ...(hasEmail
       ? [{

@@ -3,7 +3,7 @@ import { skillGroups } from '@/data/skills'
 
 export function Stack() {
   return (
-    <Section id="stack" index="03" label="Stack" title="Tools I use">
+    <Section id="stack" title="Tools I use">
       <dl className="stack-list">
         {skillGroups.map((group) => (
           <div className="stack-row" key={group.title}>

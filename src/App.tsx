@@ -4,6 +4,7 @@ import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
 import { CommandPalette } from './components/layout/CommandPalette'
 import { Hero } from './components/sections/Hero'
+import { TechStrip } from './components/sections/TechStrip'
 import { About } from './components/sections/About'
 import { Projects } from './components/sections/Projects'
 import { Stack } from './components/sections/Stack'
@@ -44,6 +45,7 @@ export default function App() {
         <Navbar onOpenPalette={() => setPaletteOpen(true)} />
         <main id="main">
           <Hero />
+          <TechStrip />
           <About />
           <Projects />
           <Stack />

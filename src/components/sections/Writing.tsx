@@ -5,7 +5,7 @@ import { writing } from '@/data/writing'
 
 export function Writing() {
   return (
-    <Section id="writing" index="05" label="Writing" title="Writing & teaching">
+    <Section id="writing" title="Writing & teaching">
       {writing.length ? (
         <div className="log-list">
           {writing.map((item) => (

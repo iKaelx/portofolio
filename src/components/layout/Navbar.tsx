@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Command, Menu, Moon, Sun, X } from 'lucide-react'
-import { useTheme } from '@/hooks/useTheme'
+import { Command, Menu, X } from 'lucide-react'
+import { NeonPiece } from '@/components/ui/pieces'
 import { navLinks } from '@/data/nav'
 import { profile } from '@/data/profile'
 
@@ -9,7 +9,6 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [progress, setProgress] = useState(0)
   const [active, setActive] = useState('')
   const [open, setOpen] = useState(false)
-  const { theme, toggle } = useTheme()
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,9 +36,10 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   return (
     <>
       <header className={stuck || open ? 'site-header is-stuck' : 'site-header'}>
-        <nav className="wrap header-bar" aria-label="Main navigation">
-          <a className="wordmark" href="#top" aria-label={`${profile.name}, back to top`} onClick={() => setOpen(false)}>
-            {profile.name}
+        <nav className="pill" aria-label="Main navigation" style={{ zIndex: 70 }}>
+          <a className="logo" href="#top" aria-label={`${profile.name}, back to top`} onClick={() => setOpen(false)}>
+            <NeonPiece type="n" />
+            {profile.name.split(' ').map((part) => part[0]).join('')}
           </a>
           <ul className="nav-list">
             {navLinks.map((link) => (
@@ -50,30 +50,21 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               </li>
             ))}
           </ul>
-          <div className="header-tools">
-            <button
-              className="tool-btn"
-              onClick={toggle}
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            >
-              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
-            <button className="tool-btn tool-kbd" onClick={onOpenPalette} aria-label="Open command palette">
-              <Command size={14} /><span className="kbd">K</span>
-            </button>
-            <a className="tool-btn tool-cv is-outlined" href={profile.cvUrl} target="_blank" rel="noreferrer">CV</a>
-            <button
-              className="tool-btn menu-btn"
-              onClick={() => setOpen((value) => !value)}
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-            >
-              {open ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+          <button className="icon-btn tool-kbd" onClick={onOpenPalette} aria-label="Open command palette">
+            <Command size={16} />
+          </button>
+          <a className="btn btn-primary pill-cta" href="#contact">Hire me</a>
+          <button
+            className="icon-btn menu-btn"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+          <div className="progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
         </nav>
-        <div className="progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       </header>
 
       {open && (

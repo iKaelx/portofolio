@@ -18,7 +18,7 @@ const principles = [
 export function About() {
   const [lead, ...rest] = profile.bio.split('. ')
   return (
-    <Section id="about" index="01" label="About" title="A little context">
+    <Section id="about" title="A little context">
       <p className="about-lede">{lead}.</p>
       <p className="about-text">{rest.join('. ')}</p>
 

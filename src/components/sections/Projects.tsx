@@ -37,7 +37,7 @@ export function Projects() {
   const internalDemo = selected?.demoUrl.startsWith('#')
 
   return (
-    <Section id="projects" index="02" label="Projects" title="Selected work">
+    <Section id="projects" title="Selected work">
       <div className="tabs" role="group" aria-label="Filter projects">
         {categories.map((name) => (
           <button key={name} className="tab" aria-pressed={filter === name} onClick={() => setFilter(name)}>

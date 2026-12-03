@@ -50,7 +50,7 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" index="07" label="Contact" title="Got an idea, a project, or a chess game? Let's talk.">
+    <Section id="contact" title="Got an idea, a project, or a chess game? Let's talk.">
       <div className="contact-grid">
         <div>
           <p className="availability"><i />Open to internships, collaborations and AI projects</p>

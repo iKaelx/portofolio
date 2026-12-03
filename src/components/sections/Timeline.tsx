@@ -3,7 +3,7 @@ import { timeline } from '@/data/timeline'
 
 export function Timeline() {
   return (
-    <Section id="timeline" index="06" label="Timeline" title="Along the way">
+    <Section id="timeline" title="Along the way">
       <ol className="log-list">
         {timeline.map((item) => (
           <li className="log-row" key={item.title}>
