@@ -1,22 +1,23 @@
 import type { CSSProperties } from 'react'
-import { NeonPiece, type PieceType } from '@/components/ui/pieces'
+import { Bot, Braces, Cpu, Database, GitBranch, Terminal } from 'lucide-react'
 
-const order: PieceType[] = ['n', 'r', 'b', 'q', 'k', 'p']
+const icons = [Braces, Terminal, Cpu, Database, GitBranch, Bot]
 
-/** Stable hash so a repository always gets the same piece and tilt. */
+/** Stable hash so a repository always gets the same icon and tilt. */
 function hash(text: string) {
   let value = 0
   for (const char of text) value = (value * 31 + char.charCodeAt(0)) >>> 0
   return value
 }
 
-/** Generated cover for a repository: an engraved chess piece on a faint board. */
+/** Generated cover for a repository: a faint grid and a large engraved icon. */
 export function RepoCover({ name }: { name: string }) {
   const seed = hash(name)
+  const Icon = icons[seed % icons.length]
   return (
     <div className="cover" style={{ '--tilt': `${(seed % 7) - 3}deg` } as CSSProperties} aria-hidden="true">
       <div className="cover-grid" />
-      <NeonPiece type={order[seed % order.length]} className="cover-piece" />
+      <Icon className="cover-piece" strokeWidth={1} />
     </div>
   )
 }

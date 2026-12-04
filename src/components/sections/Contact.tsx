@@ -51,7 +51,7 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" title="Contact" subtitle="Got an idea, a project, or a chess game? Write me a letter.">
+    <Section id="contact" title="Contact" subtitle="Got an idea, or a project? Write me a letter.">
       <div className="contact-grid">
         <div className="contact-side">
           <img className="seal" src={avatar} alt="" width={120} height={120} />

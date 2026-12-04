@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Command, Menu, X } from 'lucide-react'
-import { NeonPiece } from '@/components/ui/pieces'
+import { Code2 } from 'lucide-react'
 import { navLinks } from '@/data/nav'
 import { profile } from '@/data/profile'
 
@@ -45,7 +45,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
       <header className={stuck || open ? 'site-header is-stuck' : 'site-header'}>
         <nav className="wrap bar" aria-label="Main navigation" style={{ position: 'relative', zIndex: 70 }}>
           <a className="logo" href="#top" aria-label={`${profile.name}, back to top`} onClick={() => setOpen(false)}>
-            <NeonPiece type="n" />
+            <Code2 aria-hidden="true" />
             {profile.name.split(' ').map((part) => part[0]).join('')}
           </a>
 

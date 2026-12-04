@@ -4,9 +4,9 @@ import { profile } from '@/data/profile'
 import { useGithub } from '@/hooks/useGithub'
 
 const principles = [
-  ['Look ahead', 'Chess taught me to think a few moves deep before I commit to a design.'],
-  ['Evaluate honestly', 'A bad position is only useful if I admit it is bad. Same for code.'],
-  ['Treat blunders as data', 'Every bug and every lost game goes into the notebook.'],
+  ['Think first', 'I sketch the design and the failure cases before I write the first line.'],
+  ['Measure honestly', 'A model, or a service, is only as good as the metric you judge it by.'],
+  ['Learn from bugs', 'Every bug and every failed experiment goes into the notebook.'],
 ]
 
 export function About() {

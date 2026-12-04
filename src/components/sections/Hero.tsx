@@ -2,7 +2,6 @@ import type { CSSProperties } from 'react'
 import { ArrowRight, Download } from 'lucide-react'
 import character from '@/assets/character.png'
 import { Glyph } from '@/components/ui/Glyph'
-import { NeonPiece } from '@/components/ui/pieces'
 import { profile } from '@/data/profile'
 
 const year = new Date().getFullYear()
@@ -12,14 +11,14 @@ const sheet = [
   ['Class', 'AI Engineer'],
   ['Origin', profile.location],
   ['Guild', 'UMBB · Computer Science'],
-  ['Pastime', 'Chess, writing'],
-  ['Opening', 'e4, always'],
+  ['Stack', 'Python · Go · React'],
+  ['Focus', 'AI agents, ML, backend'],
 ]
 
 const verses = [
   ['I', 'AI engineer and CS student who turns ideas into working intelligent systems.'],
-  ['II', 'I write about AI and computer science to make hard ideas simple, and teach other students.'],
-  ['III', 'Chess shapes how I solve problems: look ahead, evaluate honestly, treat blunders as data.'],
+  ['II', 'I build AI agents, ML systems and backend services that actually ship.'],
+  ['III', 'I share what I learn to make hard ideas simple and help other students.'],
 ]
 
 export function Hero() {
@@ -61,7 +60,7 @@ export function Hero() {
             <defs><path id="ring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
             <text><textPath href="#ring">Learn it · Build it · Share it · Learn it · Build it · Share it</textPath></text>
           </svg>
-          <NeonPiece type="n" className="stamp-piece" />
+          <span className="stamp-piece mono" aria-hidden="true">&lt;/&gt;</span>
           <img src={character} alt="Illustrated portrait of Aissa, a boy with round glasses drinking from a cup" width={1024} height={1024} />
           <span className="signature" aria-hidden="true">{first}</span>
         </div>

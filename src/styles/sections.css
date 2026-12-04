@@ -5,10 +5,6 @@
 .section-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.01em; }
 .section-sub { max-width: 52ch; color: var(--muted); font-family: var(--font-book); font-size: 1.125rem; }
 
-.neon-piece { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
-.neon-piece .pc-detail { fill: none; stroke: currentColor; }
-.neon-piece .pc-dot { fill: currentColor; stroke: none; }
-.logo .neon-piece { stroke-width: 2.4; }
 .rise { animation: rise 0.9s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
 
 /* ---------- Hero ---------- */
@@ -17,7 +13,7 @@
   position: absolute;
   inset: auto -20% 0;
   height: 42%;
-  background: repeating-conic-gradient(rgba(236, 228, 210, 0.06) 0 25%, transparent 0 50%) 0 0 / 120px 120px;
+  background: linear-gradient(rgba(236, 228, 210, 0.09) 1px, transparent 1px) 0 0 / 80px 80px, linear-gradient(90deg, rgba(236, 228, 210, 0.09) 1px, transparent 1px) 0 0 / 80px 80px;
   transform: perspective(520px) rotateX(58deg);
   transform-origin: bottom;
   -webkit-mask-image: linear-gradient(to top, #000, transparent 85%);
@@ -40,8 +36,7 @@
 .hero-figure img { position: relative; display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
 .stamp { position: absolute; top: 4%; right: -2%; width: 38%; color: var(--tan); animation: spin 40s linear infinite; }
 .stamp text { fill: currentColor; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-sans); }
-.stamp-piece { position: absolute; top: calc(4% + 19% - 9%); right: calc(-2% + 19% - 9%); width: 18%; color: var(--gold); }
-.stamp-piece .neon-piece { stroke-width: 1.4; }
+.stamp-piece { position: absolute; top: calc(4% + 19% - 9%); right: calc(-2% + 19% - 9%); width: 18%; text-align: center; font-size: clamp(1rem, 2vw, 1.75rem); color: var(--gold); }
 .signature { position: absolute; left: 4%; bottom: 8%; font-family: var(--font-script); font-size: clamp(2.5rem, 5vw, 4.5rem); color: var(--gold); rotate: -6deg; text-shadow: 0 2px 20px #000; }
 
 @media (max-width: 900px) {

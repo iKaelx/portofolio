@@ -24,15 +24,6 @@
   --paper-muted: #66573f;
   --paper-line: rgba(42, 33, 22, 0.28);
 
-  /* Chess board */
-  --sq-light: #cfc29f;
-  --sq-dark: #45536d;
-  --sq-hl: rgba(242, 184, 107, 0.6);
-  --pc-w: #f7f0de;
-  --pc-w-line: #121828;
-  --pc-b: #151b2d;
-  --pc-b-line: #05070d;
-  --pc-b-detail: #f2b86b;
 
   --font-display: 'Bodoni Moda Variable', 'Didot', 'Bodoni 72', Georgia, serif;
   --font-book: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
