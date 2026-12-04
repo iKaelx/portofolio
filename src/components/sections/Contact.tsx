@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Copy, Mail, MapPin, Send } from 'lucide-react'
 import { BrandIcon } from '@/components/ui/BrandIcon'
-import { NeonPiece } from '@/components/ui/pieces'
+import avatar from '@/assets/avatar.png'
 import { Section } from '@/components/ui/Section'
 import { hasEmail, profile } from '@/data/profile'
 import { showToast } from '@/lib/toast'
@@ -51,13 +51,10 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" title="Contact Me" subtitle="Got an idea, a project, or a chess game? Let's talk.">
+    <Section id="contact" title="Contact" subtitle="Got an idea, a project, or a chess game? Write me a letter.">
       <div className="contact-grid">
         <div className="contact-side">
-          <div className="contact-art" aria-hidden="true">
-            <div className="halo" />
-            <NeonPiece type="p" className="contact-piece" />
-          </div>
+          <img className="seal" src={avatar} alt="" width={120} height={120} />
           <p className="availability"><i />Open to internships, collaborations and AI projects</p>
           <ul className="contact-list">
             {hasEmail && (
@@ -76,7 +73,7 @@ export function Contact() {
           </div>
         </div>
 
-        <form className="form" onSubmit={submit} noValidate>
+        <form className="form paper" onSubmit={submit} noValidate>
           <label className="field">
             Name
             <input className="input" name="name" autoComplete="name" placeholder="Your name" required />

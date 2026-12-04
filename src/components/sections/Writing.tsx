@@ -10,7 +10,7 @@ export function Writing() {
         <ul className="post-grid">
           {writing.map((item) => (
             <li className="post-card" key={item.title}>
-              <span className="post-meta mono">
+              <span className="post-meta eyebrow">
                 <BrandIcon brand={item.platform === 'LinkedIn' ? 'linkedin' : 'instagram'} width={14} height={14} />
                 {item.platform} · {item.date}
               </span>

@@ -21,12 +21,6 @@ const positions = (() => {
 
 const pairs = Array.from({ length: Math.ceil(line.length / 2) }, (_, i) => [line[i * 2], line[i * 2 + 1]] as const)
 
-const principles = [
-  ['Look ahead', 'Consider a few moves deep and prune the losing branches early.'],
-  ['Evaluate honestly', 'A position, or a model, is only as good as the metric you judge it by.'],
-  ['Blunders are data', 'Every loss gets analysed, nothing is repeated twice.'],
-]
-
 export function Chess() {
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -56,7 +50,7 @@ export function Chess() {
     : `after ${Math.ceil(index / 2)}${index % 2 ? '.' : '...'} ${line[index - 1]}`
 
   return (
-    <Section id="chess" title="Chess" subtitle="Search before you move">
+    <Section id="chess" title="Chess" subtitle="The opening book: a Ruy López line I keep coming back to.">
       <div className="chess-grid">
         <div>
           <div
@@ -68,6 +62,7 @@ export function Chess() {
           >
             <ChessBoard fen={position.fen} lastMove={position.last} label={`Chess position, ${moveLabel}`} />
           </div>
+          <p className="big-num" aria-hidden="true">{String(Math.ceil(index / 2)).padStart(2, '0')}</p>
           <div className="chess-bar" role="group" aria-label="Replay controls">
             <button className="icon-btn" onClick={togglePlay} aria-label={isPlaying ? 'Pause replay' : 'Play replay'}>
               {isPlaying ? <Pause size={16} /> : <Play size={16} />}
@@ -113,15 +108,6 @@ export function Chess() {
         </div>
       </div>
 
-      <div className="principles">
-        {principles.map(([title, detail], i) => (
-          <article className="info-card" key={title}>
-            <span className="num mono">0{i + 1}</span>
-            <h3 className="glow-text">{title}</h3>
-            <p>{detail}</p>
-          </article>
-        ))}
-      </div>
     </Section>
   )
 }
