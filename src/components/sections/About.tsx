@@ -19,7 +19,7 @@ export function About() {
   ]
 
   return (
-    <Section id="about" title="About Me" subtitle="Get to know me" glyph="k">
+    <Section id="about" title="About Me" subtitle="Get to know me">
       <div className="about-grid">
         <div className="about-copy">
           <p className="about-lede">{profile.bio}</p>

@@ -33,38 +33,53 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey) }
   }, [open])
 
+  /** The L1 and R1 keys step to the previous or next section. */
+  const step = (direction: -1 | 1) => {
+    const current = navLinks.findIndex((link) => link.id === active)
+    const next = navLinks[Math.min(navLinks.length - 1, Math.max(0, current + direction))]
+    document.getElementById(next.id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <>
       <header className={stuck || open ? 'site-header is-stuck' : 'site-header'}>
-        <nav className="pill" aria-label="Main navigation" style={{ zIndex: 70 }}>
+        <nav className="wrap bar" aria-label="Main navigation" style={{ position: 'relative', zIndex: 70 }}>
           <a className="logo" href="#top" aria-label={`${profile.name}, back to top`} onClick={() => setOpen(false)}>
             <NeonPiece type="n" />
             {profile.name.split(' ').map((part) => part[0]).join('')}
           </a>
-          <ul className="nav-list">
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <a className="nav-link" href={`#${link.id}`} aria-current={active === link.id ? 'true' : undefined}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <button className="icon-btn tool-kbd" onClick={onOpenPalette} aria-label="Open command palette">
-            <Command size={16} />
-          </button>
-          <a className="btn btn-primary pill-cta" href="#contact">Hire me</a>
-          <button
-            className="icon-btn menu-btn"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-          <div className="progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+
+          <div className="tabs-nav">
+            <button className="key" onClick={() => step(-1)} aria-label="Previous section">L1</button>
+            <ul className="nav-list">
+              {navLinks.map((link) => (
+                <li key={link.id}>
+                  <a className="nav-link" href={`#${link.id}`} aria-current={active === link.id ? 'true' : undefined}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <button className="key" onClick={() => step(1)} aria-label="Next section">R1</button>
+          </div>
+
+          <div className="bar-end">
+            <button className="icon-btn tool-kbd" onClick={onOpenPalette} aria-label="Open command palette">
+              <Command size={15} />
+            </button>
+            <a className="bar-cv" href={profile.cvUrl} target="_blank" rel="noreferrer">CV</a>
+            <button
+              className="icon-btn menu-btn"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+            >
+              {open ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </nav>
+        <div className="progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       </header>
 
       {open && (
@@ -73,7 +88,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
             {navLinks.map((link) => (
               <li key={link.id}>
                 <a className="mobile-link" href={`#${link.id}`} onClick={() => setOpen(false)}>
-                  <span className="eyebrow">{link.index}</span>{link.label}
+                  <span className="roman">{link.index}</span>{link.label}
                 </a>
               </li>
             ))}

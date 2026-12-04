@@ -4,7 +4,7 @@ import { skillGroups } from '@/data/skills'
 
 export function Stack() {
   return (
-    <Section id="stack" title="My Skills" subtitle="Technologies I work with" glyph="b">
+    <Section id="stack" title="My Skills" subtitle="Technologies I work with">
       <div className="skill-grid">
         {skillGroups.map((group) => (
           <article className="skill-card" key={group.title}>

@@ -49,7 +49,7 @@ export function Projects() {
   const visible = showAll ? filtered : filtered.slice(0, INITIAL)
 
   return (
-    <Section id="projects" title="Projects" subtitle="Things I've built, pulled live from my GitHub." glyph="r">
+    <Section id="projects" title="Projects" subtitle="Things I've built, pulled live from my GitHub.">
       {languages.length > 2 && (
         <div className="tabs" role="group" aria-label="Filter projects by language">
           {languages.map((name) => (

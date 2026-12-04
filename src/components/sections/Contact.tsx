@@ -51,7 +51,7 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" title="Contact Me" subtitle="Got an idea, a project, or a chess game? Let's talk." glyph="k">
+    <Section id="contact" title="Contact Me" subtitle="Got an idea, a project, or a chess game? Let's talk.">
       <div className="contact-grid">
         <div className="contact-side">
           <div className="contact-art" aria-hidden="true">

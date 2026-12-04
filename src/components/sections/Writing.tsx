@@ -5,7 +5,7 @@ import { writing } from '@/data/writing'
 
 export function Writing() {
   return (
-    <Section id="writing" title="Writing" subtitle="Making hard ideas simple" glyph="p">
+    <Section id="writing" title="Writing" subtitle="Making hard ideas simple">
       {writing.length ? (
         <ul className="post-grid">
           {writing.map((item) => (

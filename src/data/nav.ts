@@ -1,10 +1,10 @@
-/** Sections that appear in the navigation, in page order. `index` matches the number shown on the section. */
+/** Sections in the navigation, in page order. `index` is the roman numeral shown in the mobile menu. */
 export const navLinks = [
-  { id: 'about', label: 'About', index: '01' },
-  { id: 'projects', label: 'Work', index: '02' },
-  { id: 'stack', label: 'Stack', index: '03' },
-  { id: 'chess', label: 'Chess', index: '04' },
-  { id: 'writing', label: 'Writing', index: '05' },
-  { id: 'timeline', label: 'Timeline', index: '06' },
-  { id: 'contact', label: 'Contact', index: '07' },
+  { id: 'about', label: 'Profile', index: 'I' },
+  { id: 'projects', label: 'Projects', index: 'II' },
+  { id: 'stack', label: 'Skills', index: 'III' },
+  { id: 'chess', label: 'Chess', index: 'IV' },
+  { id: 'writing', label: 'Writing', index: 'V' },
+  { id: 'timeline', label: 'Journey', index: 'VI' },
+  { id: 'contact', label: 'Contact', index: 'VII' },
 ]
