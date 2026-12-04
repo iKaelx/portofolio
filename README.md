@@ -20,16 +20,16 @@ npm run preview
 
 ## Design system
 
-The visual language lives in `src/styles/`:
+The look is a dark "character sheet": navy base, parchment panels, Bodoni display type and amber accents (the original palette). It lives in `src/styles/`:
 
-- `tokens.css`: the navy and amber palette, fonts and spacing. Change the accent in one place (`--accent`).
-- `base.css`: typography, buttons, motion primitives and the faint board-grid background.
-- `layout.css`: floating nav, mobile menu, footer, command palette.
-- `sections.css`: section frame, hero and technology strip.
-- `about.css`, `misc.css`: About, Projects, Skills, Chess, Journey, Writing and Contact.
+- `tokens.css`: palette (`--gold` is the accent), parchment colours, fonts, spacing and grain textures.
+- `base.css`: typography, rectangular buttons, key hints, the `.paper` panel and motion primitives.
+- `layout.css`: tab navigation with L1/R1 section keys, mobile menu, footer, command palette.
+- `sections.css`: section frame and the hero.
+- `about.css`, `misc.css`: Profile, Projects inventory, Skills, Chess, Journey, Writing and Contact.
 - `board.css`: the SVG chess board.
 
-Type is Geist (text and headings) and Geist Mono (labels and code), self-hosted through Fontsource. The chess pieces are original SVG drawings in `src/components/ui/shapes.tsx`; the glowing art reuses them through `NeonPiece`.
+Type is Bodoni Moda (display), IM Fell English (book text), Pinyon Script (signature), Geist and Geist Mono, all self-hosted through Fontsource. Your character is `src/assets/character.png` (hero) and `avatar.png` (cards and favicon). Chess pieces are original SVG drawings in `src/components/ui/shapes.tsx`, drawn as line art by `NeonPiece`.
 
 The Projects section is built live from your public GitHub repositories (forks and the profile README repo are hidden), so new repositories appear without a code change.
 
