@@ -1,43 +1,51 @@
-import { useEffect, useState } from 'react'
+import avatar from '@/assets/avatar.png'
 import { Section } from '@/components/ui/Section'
 import { profile } from '@/data/profile'
-import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useGithub } from '@/hooks/useGithub'
 
-const terminalLines = [
-  '$ whoami', 'aissa_dahmani, AI engineer, CS student, writer',
-  '$ cat focus.txt', 'deep learning · LLM agents · MLOps · backend systems',
-  '$ cat how_i_think.txt', 'chess first, code second. always look three moves ahead.',
-  '$ ./ship --now', '✔ learning in public, one project at a time',
+const principles = [
+  ['Think first', 'I sketch the design and the failure cases before I write the first line.'],
+  ['Measure honestly', 'A model, or a service, is only as good as the metric you judge it by.'],
+  ['Learn from bugs', 'Every bug and every failed experiment goes into the notebook.'],
 ]
+
 export function About() {
-  const [line, setLine] = useState(0)
-  const [text, setText] = useState('')
-  const reduced = useReducedMotion()
-  useEffect(() => {
-    if (reduced) {
-      const timer = window.setTimeout(() => { setLine(terminalLines.length); setText(terminalLines.join('\n')) }, 0)
-      return () => window.clearTimeout(timer)
-    }
-    if (line >= terminalLines.length) { const timer = window.setTimeout(() => { setLine(0); setText('') }, 1800); return () => window.clearTimeout(timer) }
-    if (text.length < terminalLines[line].length) {
-      const timer = window.setTimeout(() => setText((value) => value + terminalLines[line][text.length]), 24)
-      return () => window.clearTimeout(timer)
-    }
-    const timer = window.setTimeout(() => { setLine((value) => value + 1); setText((value) => value + '\n') }, 350)
-    return () => window.clearTimeout(timer)
-  }, [line, text, reduced])
-  return <Section id="about" label="// 01 · about" title="A little context">
-    <div className="about-grid">
-      <div className="about-copy"><p className="about-kicker mono">AI ENGINEERING / ALGERIA</p><p>{profile.bio}</p><p className="about-community">Part of the DevUp scientific club</p></div>
-      <div className="terminal-card" aria-label="Typing introduction terminal">
-        <div className="terminal-chrome"><span /><span /><span /><b className="mono">aissa@portfolio</b></div>
-        <pre>{text}<span className="terminal-caret" /></pre>
+  const github = useGithub() ?? profile.githubFallback
+  const stats = [
+    ['Public repositories', github.repos],
+    ['Followers', github.followers],
+    ['Stars earned', github.stars],
+    ['Community', 'DevUp club'],
+  ]
+
+  return (
+    <Section id="about" title="Profile" subtitle="Who is behind the keyboard.">
+      <div className="about-grid">
+        <article className="paper about-paper">
+          <p className="about-lede"><span className="cap" aria-hidden="true">AI</span>{profile.bio.replace(/^AI/, '')}</p>
+          <ul className="principles">
+            {principles.map(([heading, text]) => (
+              <li key={heading}><h3>{heading}</h3><p>{text}</p></li>
+            ))}
+          </ul>
+        </article>
+
+        <aside className="about-side">
+          <div className="id-card">
+            <img src={avatar} alt="" width={96} height={96} />
+            <div>
+              <p className="id-name">{profile.name}</p>
+              <p className="eyebrow">@{profile.handle}</p>
+            </div>
+          </div>
+          <dl className="leaders">
+            {stats.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><i aria-hidden="true" /><dd>{value}</dd></div>
+            ))}
+          </dl>
+          <p className="about-edu">{profile.education}</p>
+        </aside>
       </div>
-    </div>
-    <div className="principles-grid">
-      <article><span>01</span><h3>Learn deliberately</h3><p>Study the idea, then make it concrete.</p></article>
-      <article><span>02</span><h3>Build honestly</h3><p>Measure what matters and expose tradeoffs.</p></article>
-      <article><span>03</span><h3>Share clearly</h3><p>Turn useful knowledge into simple explanations.</p></article>
-    </div>
-  </Section>
+    </Section>
+  )
 }

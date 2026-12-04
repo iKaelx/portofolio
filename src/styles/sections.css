@@ -1,0 +1,49 @@
+/* Section frame and hero */
+.section { position: relative; padding-block: clamp(64px, 9vw, 120px); }
+.section-head { display: grid; gap: 10px; margin-bottom: clamp(32px, 5vw, 56px); }
+.section-head .roman { font-family: var(--font-book); font-style: italic; color: var(--gold); font-size: 1.125rem; }
+.section-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.01em; }
+.section-sub { max-width: 52ch; color: var(--muted); font-family: var(--font-book); font-size: 1.125rem; }
+
+.rise { animation: rise 0.9s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: max(100svh, 760px); display: flex; align-items: stretch; padding-top: 64px; overflow: hidden; }
+.hero-floor {
+  position: absolute;
+  inset: auto -20% 0;
+  height: 42%;
+  background: linear-gradient(rgba(236, 228, 210, 0.09) 1px, transparent 1px) 0 0 / 80px 80px, linear-gradient(90deg, rgba(236, 228, 210, 0.09) 1px, transparent 1px) 0 0 / 80px 80px;
+  transform: perspective(520px) rotateX(58deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 85%);
+  mask-image: linear-gradient(to top, #000, transparent 85%);
+}
+.edge-mark { position: absolute; left: 14px; top: 50%; translate: 0 -50%; rotate: 180deg; writing-mode: vertical-rl; font-size: 0.625rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--dim); }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(16px, 3vw, 48px); }
+.hero-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-block: clamp(32px, 6vh, 72px) clamp(36px, 7vh, 80px); position: relative; z-index: 2; }
+.verses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 760px; font-family: var(--font-book); font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
+.verses .roman { display: block; margin-bottom: 8px; font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--gold); }
+.hero-name { font-family: var(--font-display); font-weight: 500; line-height: 0.85; letter-spacing: -0.02em; font-size: clamp(4.5rem, 13vw, 12.5rem); text-transform: uppercase; }
+.name-first { display: block; }
+.name-last { display: block; margin-top: 0.06em; font-size: 0.52em; font-style: italic; text-transform: none; color: var(--gold); letter-spacing: 0; }
+.sheet { display: grid; gap: 6px; margin-top: clamp(20px, 3vw, 36px); max-width: 420px; }
+.sheet > div { display: flex; gap: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.sheet dt { width: 88px; flex: none; font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tan); }
+.sheet dd { font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.hero-figure { position: relative; align-self: end; width: 128%; margin-left: -24%; }
+.hero-figure img { position: relative; display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+.stamp { position: absolute; top: 4%; right: -2%; width: 38%; color: var(--tan); animation: spin 40s linear infinite; }
+.stamp text { fill: currentColor; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-sans); }
+.stamp-piece { position: absolute; top: calc(4% + 19% - 9%); right: calc(-2% + 19% - 9%); width: 18%; text-align: center; font-size: clamp(1rem, 2vw, 1.75rem); color: var(--gold); }
+.signature { position: absolute; left: 4%; bottom: 8%; font-family: var(--font-script); font-size: clamp(2.5rem, 5vw, 4.5rem); color: var(--gold); rotate: -6deg; text-shadow: 0 2px 20px #000; }
+
+@media (max-width: 900px) {
+  .edge-mark { display: none; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-figure { order: -1; width: min(78vw, 420px); margin: 12px auto -14vw; }
+  .hero-copy { padding-top: 0; }
+  .verses { grid-template-columns: 1fr; gap: 14px; }
+  .hero-name { font-size: clamp(4rem, 22vw, 8rem); }
+}
