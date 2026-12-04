@@ -1,34 +1,5 @@
 /* Skills, chess, journey, writing, contact */
 
-/* ---------- Skills ---------- */
-.skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.skill-card {
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: linear-gradient(160deg, rgba(25, 35, 61, 0.65), rgba(17, 26, 48, 0.65));
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-.skill-card:hover { border-color: rgba(242, 184, 107, 0.45); box-shadow: var(--glow); }
-.skill-card h3 { margin-bottom: 20px; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.02em; }
-.chips { display: flex; flex-wrap: wrap; gap: 9px; }
-.chips li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 13px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(11, 17, 34, 0.6);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text);
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease);
-}
-.chips li:hover { border-color: var(--dot); box-shadow: 0 0 16px -2px var(--dot); transform: translateY(-2px); }
-.chips i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 8px var(--dot); }
-
 /* ---------- Chess ---------- */
 .chess-grid { display: grid; grid-template-columns: minmax(0, 33rem) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; justify-content: center; }
 .chess-board { padding: 10px; border: 1px solid rgba(242, 184, 107, 0.35); border-radius: 18px; background: var(--surface); box-shadow: 0 0 50px -12px rgba(242, 184, 107, 0.35); }

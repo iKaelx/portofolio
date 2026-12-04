@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowUpRight, ExternalLink, Star } from 'lucide-react'
-import { BrandIcon } from '@/components/ui/BrandIcon'
+import { ExternalLink, Star } from 'lucide-react'
+import { Glyph } from '@/components/ui/Glyph'
 import { RepoCover } from '@/components/ui/RepoCover'
 import { Section } from '@/components/ui/Section'
 import { profile } from '@/data/profile'
@@ -17,7 +17,6 @@ type Repo = {
   topics?: string[]
 }
 
-const INITIAL = 6
 const formatDate = (value: string) => new Date(value).toLocaleDateString('en', { month: 'short', year: 'numeric' })
 /** "my-cool_repo" -> "my cool repo" for display. The raw name stays in the cover label. */
 const title = (name: string) => name.replace(/[-_]+/g, ' ').trim()
@@ -26,7 +25,7 @@ export function Projects() {
   const [repos, setRepos] = useState<Repo[]>([])
   const [loading, setLoading] = useState(true)
   const [language, setLanguage] = useState('All')
-  const [showAll, setShowAll] = useState(false)
+  const [selected, setSelected] = useState(0)
 
   useEffect(() => {
     fetch('https://api.github.com/users/iKaelx/repos?per_page=100&sort=pushed')
@@ -46,14 +45,14 @@ export function Projects() {
   }, [repos])
 
   const filtered = repos.filter((repo) => language === 'All' || repo.language === language)
-  const visible = showAll ? filtered : filtered.slice(0, INITIAL)
+  const current = filtered[Math.min(selected, filtered.length - 1)]
 
   return (
     <Section id="projects" title="Projects" subtitle="Things I've built, pulled live from my GitHub.">
       {languages.length > 2 && (
         <div className="tabs" role="group" aria-label="Filter projects by language">
           {languages.map((name) => (
-            <button key={name} className="tab" aria-pressed={language === name} onClick={() => { setLanguage(name); setShowAll(false) }}>
+            <button key={name} className="tab" aria-pressed={language === name} onClick={() => { setLanguage(name); setSelected(0) }}>
               {name}
             </button>
           ))}
@@ -61,51 +60,49 @@ export function Projects() {
       )}
 
       {loading ? (
-        <div className="project-grid" aria-hidden="true">
-          {[0, 1, 2].map((value) => <div className="project-card skeleton" key={value} />)}
+        <div className="inventory skeleton" aria-hidden="true" />
+      ) : current ? (
+        <div className="inventory">
+          <ul className="inv-list" aria-label="Repositories">
+            {filtered.map((repo, index) => (
+              <li key={repo.name}>
+                <button className="inv-item" aria-pressed={repo === current} onClick={() => setSelected(index)}>
+                  <span className="inv-num">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="inv-name">{title(repo.name)}</span>
+                  <span className="inv-lang">{repo.language ?? ''}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <article className="inv-detail paper" aria-live="polite">
+            <RepoCover name={current.name} />
+            <p className="eyebrow">{current.language ?? 'Repository'} · {formatDate(current.pushed_at)}</p>
+            <h3 className="inv-title">{title(current.name)}</h3>
+            <p className="inv-desc">{current.description || 'A public repository on GitHub.'}</p>
+            {!!current.topics?.length && (
+              <ul className="project-tags">
+                {current.topics.slice(0, 4).map((topic) => <li key={topic}>{topic}</li>)}
+              </ul>
+            )}
+            <div className="inv-foot">
+              <span className="stars"><Star size={14} /> {current.stargazers_count}</span>
+              <a className="btn btn-primary" href={current.html_url} target="_blank" rel="noreferrer">
+                <Glyph kind="x" />Open repository
+              </a>
+              {current.homepage && /^https?:\/\//.test(current.homepage) && (
+                <a className="inv-demo" href={current.homepage} target="_blank" rel="noreferrer">
+                  Live demo <ExternalLink size={13} />
+                </a>
+              )}
+            </div>
+          </article>
         </div>
-      ) : visible.length ? (
-        <ul className="project-grid">
-          {visible.map((repo) => (
-            <li className="project-card" key={repo.name}>
-              <RepoCover name={repo.name} language={repo.language} />
-              <div className="project-body">
-                <h3 className="project-title">
-                  <a className="project-link" href={repo.html_url} target="_blank" rel="noreferrer">{title(repo.name)}</a>
-                </h3>
-                <p className="project-desc">{repo.description || 'A public repository on GitHub.'}</p>
-                {!!repo.topics?.length && (
-                  <ul className="project-tags">
-                    {repo.topics.slice(0, 3).map((topic) => <li key={topic}>{topic}</li>)}
-                  </ul>
-                )}
-                <div className="project-foot">
-                  <span className="mono"><Star size={13} /> {repo.stargazers_count}</span>
-                  <span className="mono">{formatDate(repo.pushed_at)}</span>
-                  <span className="project-go"><BrandIcon brand="github" width={15} height={15} /> View <ArrowUpRight size={15} /></span>
-                </div>
-                {repo.homepage && /^https?:\/\//.test(repo.homepage) && (
-                  <a className="project-demo" href={repo.homepage} target="_blank" rel="noreferrer">
-                    Live demo <ExternalLink size={13} />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
       ) : (
         <p className="fallback">
           I couldn't load the repository list right now. You can see everything on{' '}
           <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>.
         </p>
-      )}
-
-      {!loading && filtered.length > INITIAL && (
-        <div className="more-row">
-          <button className="btn btn-quiet" onClick={() => setShowAll((value) => !value)} aria-expanded={showAll}>
-            {showAll ? 'Show fewer' : `Show all ${filtered.length} projects`}
-          </button>
-        </div>
       )}
     </Section>
   )

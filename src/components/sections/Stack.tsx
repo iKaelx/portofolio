@@ -1,20 +1,18 @@
-import type { CSSProperties } from 'react'
 import { Section } from '@/components/ui/Section'
 import { skillGroups } from '@/data/skills'
 
+const roman = ['I', 'II', 'III']
+
 export function Stack() {
   return (
-    <Section id="stack" title="My Skills" subtitle="Technologies I work with">
+    <Section id="stack" title="Skills" subtitle="The tools I reach for, grouped by what they do.">
       <div className="skill-grid">
-        {skillGroups.map((group) => (
-          <article className="skill-card" key={group.title}>
-            <h3 className="mono glow-text">{group.title}</h3>
-            <ul className="chips">
-              {group.skills.map((skill) => (
-                <li key={skill.name} style={{ '--dot': skill.color } as CSSProperties}>
-                  <i />{skill.name}
-                </li>
-              ))}
+        {skillGroups.map((group, index) => (
+          <article className="skill-col" key={group.title}>
+            <p className="skill-num" aria-hidden="true">{roman[index]}</p>
+            <h3 className="skill-title">{group.title}</h3>
+            <ul className="skill-list">
+              {group.skills.map((skill) => <li key={skill.name}>{skill.name}</li>)}
             </ul>
           </article>
         ))}

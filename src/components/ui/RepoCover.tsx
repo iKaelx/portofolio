@@ -3,24 +3,20 @@ import { NeonPiece, type PieceType } from '@/components/ui/pieces'
 
 const order: PieceType[] = ['n', 'r', 'b', 'q', 'k', 'p']
 
-/** Stable hash so a repository always gets the same piece and tint. */
+/** Stable hash so a repository always gets the same piece and tilt. */
 function hash(text: string) {
   let value = 0
   for (const char of text) value = (value * 31 + char.charCodeAt(0)) >>> 0
   return value
 }
 
-/** Generated cover for a repository: a faint board, a glowing piece and a terminal-style label. */
-export function RepoCover({ name, language }: { name: string; language: string | null }) {
+/** Generated cover for a repository: an engraved chess piece on a faint board. */
+export function RepoCover({ name }: { name: string }) {
   const seed = hash(name)
-  const piece = order[seed % order.length]
-  const tilt = (seed % 7) - 3
   return (
-    <div className="cover" style={{ '--tilt': `${tilt}deg`, '--shift': `${(seed % 5) * 6}%` } as CSSProperties} aria-hidden="true">
+    <div className="cover" style={{ '--tilt': `${(seed % 7) - 3}deg` } as CSSProperties} aria-hidden="true">
       <div className="cover-grid" />
-      <NeonPiece type={piece} className="cover-piece" />
-      <div className="cover-label mono"><i /><i /><i /><span>~/{name}</span></div>
-      {language && <span className="cover-lang mono">{language}</span>}
+      <NeonPiece type={order[seed % order.length]} className="cover-piece" />
     </div>
   )
 }

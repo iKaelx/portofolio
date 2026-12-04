@@ -1,51 +1,50 @@
-import { CountUp } from '@/components/ui/CountUp'
-import { NeonPiece } from '@/components/ui/pieces'
+import avatar from '@/assets/avatar.png'
 import { Section } from '@/components/ui/Section'
 import { profile } from '@/data/profile'
 import { useGithub } from '@/hooks/useGithub'
 
-const cards = [
-  ['How I think', 'Chess shaped how I solve problems: look a few moves ahead, evaluate honestly, and treat blunders as data.'],
-  ['What I build', 'AI agents, machine-learning systems and backend services, then I write about what I learned to make hard ideas simple.'],
+const principles = [
+  ['Look ahead', 'Chess taught me to think a few moves deep before I commit to a design.'],
+  ['Evaluate honestly', 'A bad position is only useful if I admit it is bad. Same for code.'],
+  ['Treat blunders as data', 'Every bug and every lost game goes into the notebook.'],
 ]
 
 export function About() {
   const github = useGithub() ?? profile.githubFallback
   const stats = [
-    { value: github.repos, label: 'Public repos' },
-    { value: github.followers, label: 'Followers' },
-    { value: github.stars, label: 'Stars earned' },
-    { value: 1, label: 'Club: DevUp' },
+    ['Public repositories', github.repos],
+    ['Followers', github.followers],
+    ['Stars earned', github.stars],
+    ['Community', 'DevUp club'],
   ]
 
   return (
-    <Section id="about" title="About Me" subtitle="Get to know me">
+    <Section id="about" title="Profile" subtitle="Who is behind the keyboard.">
       <div className="about-grid">
-        <div className="about-copy">
-          <p className="about-lede">{profile.bio}</p>
-          <ul className="stats">
-            {stats.map((stat) => (
-              <li key={stat.label}>
-                <b className="glow-text mono"><CountUp to={stat.value} /></b>
-                <span>{stat.label}</span>
-              </li>
+        <article className="paper about-paper">
+          <p className="about-lede"><span className="cap" aria-hidden="true">AI</span>{profile.bio.replace(/^AI/, '')}</p>
+          <ul className="principles">
+            {principles.map(([heading, text]) => (
+              <li key={heading}><h3>{heading}</h3><p>{text}</p></li>
             ))}
           </ul>
-        </div>
+        </article>
 
-        <div className="about-art" aria-hidden="true">
-          <div className="halo" />
-          <NeonPiece type="k" className="about-piece" />
-        </div>
-
-        <div className="about-cards">
-          {cards.map(([heading, text]) => (
-            <article className="info-card" key={heading}>
-              <h3 className="glow-text">{heading}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
+        <aside className="about-side">
+          <div className="id-card">
+            <img src={avatar} alt="" width={96} height={96} />
+            <div>
+              <p className="id-name">{profile.name}</p>
+              <p className="eyebrow">@{profile.handle}</p>
+            </div>
+          </div>
+          <dl className="leaders">
+            {stats.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><i aria-hidden="true" /><dd>{value}</dd></div>
+            ))}
+          </dl>
+          <p className="about-edu">{profile.education}</p>
+        </aside>
       </div>
     </Section>
   )
